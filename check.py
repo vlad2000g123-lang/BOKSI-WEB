@@ -29,9 +29,12 @@ Page().feed(html)
 for link in links:
     if link.startswith('#'):
         assert link[1:] in ids, link
+    elif link == 'https://boksi.mybb.ru/':
+        pass  # The owner-specified public forum is the sole external link.
     else:
         assert not link.startswith('/') and urljoin(base, link) == base + link, link
         assert (root / link).is_file(), link
+assert links.count('https://boksi.mybb.ru/') == 2
 assert set(controls) <= ids
 assert html.count('<details>') == html.count('</details>') == 4
 assert len(re.findall(r'<details><summary>[^<]+</summary><p>.*?</p></details>', html)) == 4
@@ -44,6 +47,6 @@ assert (root / '.nojekyll').is_file()
 for svg in root.glob('*.svg'):
     ElementTree.parse(svg)
 for name in ['index.html', 'style.css', 'site.js', 'favicon.svg', 'world.svg']:
-    source = (root / name).read_text().replace('xmlns="http://www.w3.org/2000/svg"', '')
+    source = (root / name).read_text().replace('xmlns="http://www.w3.org/2000/svg"', '').replace('https://boksi.mybb.ru/', '')
     assert not re.search(r'//|@import|(?<!new )url\(|fetch\(|cookie|localStorage|mailto:|\b(?:\d{1,3}\.){3}\d+\b', source, re.I), name
 print(f'OK: {len(links)} links and resources, IDs, FAQ markup, SVG, pre-alpha defaults')
