@@ -127,3 +127,35 @@ footer .bar { padding-block: 32px }
   .cta { transition: transform .18s }
   .cta:hover { transform: translateY(-2px) }
 }
+
+
+/* Roadmap: five milestone segments, never a fabricated completion percentage. */
+.roadmap { background: #eaf3df; border-block: 1px solid var(--rule) }
+.roadmap-layout { display: grid; gap: 30px }
+.roadmap-overview > p:not(.label) { max-width: 39ch }
+.roadmap-progress { margin-top: 30px; padding: 22px; background: var(--cream); border: 1px solid var(--rule); border-radius: 15px }
+.roadmap-progress-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; margin: 0 }
+.roadmap-progress-heading strong { font-size: 1.08rem }
+.roadmap-progress-heading span { font-size: .79rem; font-weight: bold; color: var(--green) }
+.roadmap-track { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; margin: 16px 0 }
+.roadmap-segment { height: 12px; background: #d3e2cf; border: 1px solid #aebfae; border-radius: 4px }
+.roadmap-segment.current { background: var(--green); border-color: var(--ink); box-shadow: inset 0 -3px #0e5339 }
+.roadmap-note { font-size: .88rem; line-height: 1.55; margin: 0; color: #355b46 }
+.roadmap-steps { grid-template-columns: 1fr; gap: 12px; margin: 0; counter-reset: step }
+.roadmap-steps li { display: grid; grid-template-columns: 46px minmax(0,1fr); gap: 13px; align-items: start; padding: 18px; border: 1px solid var(--rule); border-radius: 14px; background: var(--cream) }
+.roadmap-steps li::before { margin: 0; text-align: center; padding: 8px 0; border-radius: 8px; background: #e2f1d5 }
+.roadmap-steps li[aria-current] { border: 2px solid var(--green); padding: 17px; box-shadow: 0 3px #c9dec0 }
+.roadmap-steps li[aria-current]::before { color: var(--ink); background: var(--gold) }
+.roadmap-step-text h3 { margin: 0 0 8px; font-size: 1.25rem }
+.roadmap-step-text p { margin: 0; font-size: .98rem; line-height: 1.5 }
+.roadmap-step-text .roadmap-status { margin-bottom: 5px; color: var(--green); font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; font-weight: bold }
+@media (min-width: 761px) {
+  nav { max-width: 100%; flex-wrap: wrap; gap: clamp(8px,1.3vw,20px) }
+  .roadmap-layout { grid-template-columns: minmax(0,35%) minmax(0,59%); gap: 6%; align-items: start }
+  .roadmap-overview { position: sticky; top: 24px }
+}
+@media (max-width: 360px) {
+  .roadmap-progress { padding: 16px }
+  .roadmap-steps li { grid-template-columns: 36px minmax(0,1fr); padding: 14px; gap: 10px }
+  .roadmap-steps li[aria-current] { padding: 13px }
+}

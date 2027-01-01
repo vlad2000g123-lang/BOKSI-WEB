@@ -35,10 +35,17 @@ for link in links:
         assert not link.startswith('/') and urljoin(base, link) == base + link, link
         assert (root / link).is_file(), link
 assert links.count('https://boksi.mybb.ru/') == 2
+assert '#roadmap' in links and html.count('class="roadmap-segment') == 5
+assert html.count('aria-current="step"') == 1
+assert 'aria-valuenow="1"' in html and 'Этап 1 из 5' in html
+roadmap = html.split('<section id="roadmap"', 1)[1].split('</section>', 1)[0]
+assert roadmap.count('<li') == 5
+for name in ('Первичная разработка', 'Пре-альфа', 'Альфа', 'Бета', 'Версия 1.0'):
+    assert f'<h3>{name}</h3>' in roadmap
 assert set(controls) <= ids
 assert html.count('<details>') == html.count('</details>') == 4
 assert len(re.findall(r'<details><summary>[^<]+</summary><p>.*?</p></details>', html)) == 4
-assert 'Ссылка на APK появится после открытия альфа-теста' in html
+assert 'Ссылка на APK появится после открытия пре-альфа-теста' in html
 assert 'id="actions" hidden' in html and 'id="apk" class="cta">' in html
 js = (root / 'site.js').read_text()
 assert "var apkUrl = '';" in js
